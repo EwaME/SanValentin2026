@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para ti mi Belén❤️</title>
+    <link rel="icon" type="image/jpeg" href="/src/syra.jpeg">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="column col-1">
+            <div class="track track-up">
+                <img src="/src/abashitosofa.jpeg" alt="foto">
+                <img src="/src/1enero.jpeg" alt="foto">
+                <img src="/src/1año1.jpeg" alt="foto">
+                <img src="/src/1año2.jpeg" alt="foto">
+                <img src="/src/1año3.jpeg" alt="foto">
+                <img src="/src/ahorcado.jpeg" alt="foto">
+                <img src="/src/alitas.jpeg" alt="foto">
+                <img src="/src/alto.jpeg" alt="foto">
+                <img src="/src/animados.jpeg" alt="foto">
+                <img src="/src/asustados.jpeg" alt="foto">
+                <img src="/src/asutadaaa.jpeg" alt="foto">
+                <img src="/src/bañaditos.jpeg" alt="foto">
+            </div>
+        </div>
+        <div class="column col-2">
+            <div class="track track-down">
+                <img src="/src/cenanavideña.jpeg" alt="foto">
+                <img src="/src/chineados.jpeg" alt="foto">
+                <img src="/src/cuarto1ravez.jpeg" alt="foto">
+                <img src="/src/dormidita.jpeg" alt="foto">
+                <img src="/src/feriaaa.jpeg" alt="foto">
+                <img src="/src/fotoooo.jpeg" alt="foto">
+                <img src="/src/frifayer.jpeg" alt="foto">
+                <img src="/src/gymrats.jpeg" alt="foto">
+                <img src="/src/lamidooo.jpeg" alt="foto">
+                <img src="/src/micacha.jpeg" alt="foto">
+                <img src="/src/micumple.jpeg" alt="foto">
+                <img src="/src/mipelowirro.jpeg" alt="foto">
+            </div>
+        </div>
+        <div class="column col-3">
+            <div class="track track-up">
+                <img src="/src/mordidacachete.jpeg" alt="foto">
+                <img src="/src/muka.jpeg" alt="foto">
+                <img src="/src/muñequitaa.jpeg" alt="foto">
+                <img src="/src/nosotros.jpeg" alt="foto">
+                <img src="/src/oliendopeloo.jpeg" alt="foto">
+                <img src="/src/orejamordida.jpeg" alt="foto">
+                <img src="/src/pisicna.jpeg" alt="foto">
+                <img src="/src/primersushi.jpeg" alt="foto">
+                <img src="/src/sinlentes.jpeg" alt="foto">
+                <img src="/src/soledad.jpeg" alt="foto">
+                <img src="/src/friiii.jpeg" alt="foto">
+                <img src="/src/primerafotito.jpeg" alt="foto">
+            </div>
+        </div>
+        <div class="overlay"></div> 
+    </div>
+
+    <div id="hearts-container"></div>
+
+    <div class="main-container">
+
+        <div id="paso-intro" class="card glass">
+            <h1>Hola mi amochitooo</h1>
+            <h2>¿Cómo está esa niña pesiosaaaa?</h2>
+            <p>Mira que tengo alguito para vos mi vida...</p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">(Toca el regalito de abajo ⬇️)</p>
+            
+            <div class="gift-box" onclick="comenzarExperiencia()">
+                <div class="gift-lid"></div>
+                <div class="gift-bow">
+                    <span class="left"></span><span class="right"></span><div class="center"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="paso-pregunta" class="card glass hidden">
+            <h1>Es obvio que sí te lo iba a preguntar mi amorrr, yo no lo doy por servido, así que...</h1>
+            <h2>Maria Belén, ¿quisieras ser mi San Valentín? Porfis mimoy🌹</h2>
+            <p class="reto">⚠️ Y mira, para que veas, te doy 500 pesos si logras enseñarme lo que salga
+                cuando le das al botón de "No" ⚠️</p>
+            <p class="reto">SOLO SI LO LOGRAS DEJAR QUIETO</p>
+            
+            <div class="botones">
+                <button id="btnSi" onclick="aceptar()">Shiii</button>
+                <button id="btnNo" onmouseover="esquivar()" onclick="esquivar()">No</button>
+            </div>
+        </div>
+
+        <div id="paso-final" class="card glass hidden">
+            <h1 id="texto-cambiante">Te Amo ❤️</h1>
+            
+            <p>Me debes un besito (y nuai 500 pesosss).</p>
+            
+            <div class="polaroid">
+                <div class="marco-foto">
+    <img id="foto-sorpresa" src="/src/chikitos.jpeg" alt="Nosotros" onclick="cambiarFoto(); event.stopPropagation();">
+</div>
+<p style="font-size: 0.7rem; color: #4e4c4c; margin-top: 5px;">(Toca el calendario amorcitoo)</p>
+            </div>
+
+            <div class="flip-container" onclick="voltearCalendario()">
+                <div class="flipper" id="flipper-reloj">
+                    
+                    <div class="front calendar-face">
+                        <div class="clip-metalico"></div> <div class="cal-header">
+                            <span>Febrero</span>
+                        </div>
+                        <div class="cal-grid">
+                            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                            
+                            <span class="muted"></span><span class="muted"></span><span class="muted"></span><span class="muted"></span><span class="muted"></span><span>1</span><span>2</span>
+                            <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                            <span>10</span><span>11</span><span>12</span><span>13</span><span class="heart-date">14</span><span>15</span><span>16</span>
+                            <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+                            <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                        </div>
+                    </div>
+
+                    <div class="back clock-face">
+                        <p style="font-size: 0.9rem; margin-bottom: 5px;">Juntos desde el 9 de Nov del 2023:</p>
+                        <div id="reloj">Cargando tiempo...</div>
+                        <p class="click-hint" style="margin-top: 10px; font-size: 0.7rem;">Baja un poco mas y dale al corazoncito rojo que esta en la carta, bonita❤️</p>
+                    </div>
+                </div>
+            </div>
+            <p>-</p>
+            <p class="mensaje-final">Sos lo mejor de mi vida.❤️</p>
+
+            <div class="carta-section">
+                <div class="sobre-container" id="sobre" onclick="toggleCarta()">
+                    <div class="sobre-flap">
+                        <span class="sobre-seal">❤️</span>
+                    </div>
+                    <div class="sobre-front"></div>
+                    
+                    <div class="carta-oculta" id="contenidoCarta">
+                        <div class="carta-texto">
+                            <p class="carta-saludo">Mi amorcito,</p>
+                            <p>Pues no quería dejarte sin ningún detallito amor, y aunque yo sé que esto tampoco es la gran cosa, pues intenté hacer alguito especial y bonito para vos. Mientras estaba haciendo esta página solo me quedé pensando en vos y en todo el tiempo que llevamos juntos. Fueron horas y horas recordando al ir viendo y buscando fotografías, recordando cada momento que hemos pasado y lo que hacíamos al tomar cada fotografía o lo que hubiera sucedido antes. Es increíble todo lo que hemos vivido juntos mi vida, y créeme que cada segundo que pasa en ese contador, vale oro para mí.</p>
+                            <p>Belén, gracias por ser mi compañera de vida, mi soporte en los momentos difíciles, y mi todo en esta vida. Espero que te guste esto amor. Y de verdad disculpame por no poderte dar alguito más valioso o vanidoso, pero creeme que cuando Diosito me permita tener la bendición de un buen sueldo o una buena estabilidad económica, tus regalos y lujos no te van a faltar. Te lo prometo.</p>
+                            <p>Te amo con todo mi corazón, bonita.❤️</p>
+                            <p>Dale un toque a la foto de arriba amor.</p>
+                            <p class="carta-firma">- Tu noviecito que te adora hasta donde termine el cielo.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="click-hint-sobre" id="hintSobre">(Toca el sello para abrir la carta)</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio1" loop><source src="/src/Esclava.mp3" type="audio/mpeg"></audio>
+    <audio id="audio2" loop><source src="/src/Unforgettable.mp3" type="audio/mpeg"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="/script.js"></script>
+</body>
+</html>

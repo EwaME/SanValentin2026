@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    height: 100vh; width: 100vw;
+    background-color: #000;
+}
+
+/* --- FONDO ANIMADO --- */
+.background-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2; display: flex; flex-direction: row;
+}
+.column { flex: 1; height: 100%; overflow: hidden; position: relative; border-right: 2px solid rgba(255,255,255,0.1); }
+.track { display: flex; flex-direction: column; width: 100%; gap: 15px; padding: 10px; box-sizing: border-box; }
+.track img { width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); object-fit: cover; background: white; padding: 5px; }
+
+.track-up { animation: scrollUp 20s linear infinite; }
+.track-down { animation: scrollDown 25s linear infinite; }
+
+@keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+@keyframes scrollDown { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+
+.overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); pointer-events: none; }
+
+/* --- CORAZONES FLOTANTES --- */
+#hearts-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -1; overflow: hidden;
+}
+.heart {
+    position: absolute; color: #ff4b4b; opacity: 0.6;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* --- RESPONSIVE IPHONE --- */
+@media (max-width: 768px) {
+    .background-container { flex-direction: column; }
+    .column { width: 100%; height: 33.33vh; border-right: none; border-bottom: 2px solid rgba(255,255,255,0.1); }
+    .track { flex-direction: row; height: 100%; width: max-content; align-items: center; }
+    .track img { width: 150px; height: auto; }
+    .track-up { animation: scrollLeft 15s linear infinite; }
+    .track-down { animation: scrollRight 18s linear infinite; }
+    @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+}
+
+/* --- TARJETA CENTRAL --- */
+.main-container {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center; z-index: 10;
+}
+.card {
+    width: 90%; 
+    max-width: 400px; 
+    padding: 20px 15px;
+    text-align: center; 
+    border-radius: 20px;
+    transition: transform 0.4s ease, opacity 0.5s ease; 
+    height: auto;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+/* Ocultar barra de scroll fea */
+.card::-webkit-scrollbar { width: 0; }
+
+.glass {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+.hidden { display: none !important; }
+
+h1 { color: #d32f2f; margin: 10px 0; font-size: 1.8rem; transition: opacity 0.5s; }
+h2 { color: #333; margin-bottom: 15px; }
+p { color: #555; }
+
+/* --- BOTONES --- */
+.botones {
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; margin-top: 20px; min-height: 100px;
+    flex-wrap: wrap; /* Permite acomodarse si crecen mucho */
+}
+button {
+    padding: 12px 25px; font-size: 1rem; border-radius: 50px;
+    border: none; cursor: pointer; font-weight: 600; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#btnSi { background: #d32f2f; color: white; box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4); z-index: 2; }
+#btnNo { background: #e0e0e0; color: #333; z-index: 1; }
+
+/* --- REGALO --- */
+.gift-box {
+    position: relative; width: 80px; height: 80px; background: #ff4b4b;
+    margin: 20px auto; cursor: pointer; border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); animation: bounce 2s infinite;
+}
+.gift-lid { position: absolute; top: -10px; left: -5%; width: 110%; height: 20px; background: #ff3333; border-radius: 5px; }
+.gift-bow { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); }
+.gift-bow span { position: absolute; width: 30px; height: 30px; border: 4px solid #fff; border-radius: 50%; top: 10px; }
+.gift-bow .left { left: -25px; transform: skew(10deg); }
+.gift-bow .right { left: -15px; transform: skew(-10deg); }
+.gift-bow .center { position: absolute; width: 12px; height: 12px; background: white; border-radius: 50%; top: 30px; left: -6px; z-index: 2; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* --- FOTO Y RELOJ --- */
+.polaroid {
+    background: white; 
+    padding: 8px 8px 20px 8px; /* Padding reducido */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    transform: rotate(-2deg);
+    width: fit-content; 
+    margin: 5px auto; /* Margen reducido drásticamente */
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.marco-foto img { width: 180px; height: 180px; object-fit: cover; border-radius: 2px; }
+.polaroid:active { transform: scale(0.95) rotate(-2deg); }
+
+#reloj {
+    font-size: 0.95rem; font-weight: bold; color: #d32f2f;
+    margin-top: 5px; background: rgba(255,255,255,0.5);
+    padding: 10px; border-radius: 10px; line-height: 1.4;
+}
+
+/* --- CARTA DESPLEGABLE --- */
+.carta-section {
+    margin-top: 10px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+    min-height: auto; 
+    padding-bottom: 20px;
+}
+
+/* --- SOBRE INTERACTIVO --- */
+.sobre-container {
+    position: relative;
+    width: 100%; /* Ocupa el ancho disponible del contenedor padre */
+    max-width: 360px; /* Pero no pasa de 320px */
+    height: 200px; /* Altura controlada */
+    background-color: #f4e7d3;
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease, margin-bottom 0.8s ease; 
+    perspective: 1000px;
+    z-index: 2;
+    margin-bottom: 0px; /* IMPORTANTE: Empieza en 0 */
+}
+
+.sobre-container:hover {
+    transform: scale(1.02);
+}
+
+/* ESTADO ABIERTO: Empuja el contenido hacia abajo */
+.sobre-container.open {
+    margin-bottom: 400px; /* AJUSTA ESTO SEGÚN EL LARGO DE TU CARTA */
+    /* Si la carta es muy larga, ponle 500px o 600px aquí */
+}
+
+.sobre-container.open .sobre-flap {
+    transform: rotateX(180deg);
+    transition-delay: 0s; /* Se abre instantáneo */
+    z-index: 1;
+}
+
+.sobre-container.open .carta-oculta {
+    /* La carta sube y baja visualmente */
+    transform: translateY(80px); /* Ajusta esto para qué tan abajo sale la carta */
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+/* Solapa del sobre */
+.sobre-flap {
+    position: absolute; top: 0; left: 0; width: 100%; 
+    height: 100px; /* Mitad de 200 */
+    background-color: #eaddc5;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.6s 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 4;
+}
+
+.sobre-seal {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: #d32f2f;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.sobre-front {
+    position: absolute; bottom: 0; left: 0; width: 100%; 
+    height: 100px; /* Mitad de 200 */
+    background-color: #f4e7d3;
+    clip-path: polygon(0 100%, 100% 100%, 50% 0);
+    z-index: 3;
+}
+
+/* LA CARTA (HOJA DE PAPEL) */
+.carta-oculta {
+    position: absolute;
+    top: 10px;
+    width: 90%; 
+    left: 5%; 
+    background: #fffdf5;
+    padding: 20px; 
+    box-sizing: border-box;
+    box-shadow: 0 -2px 15px rgba(0,0,0,0.1);
+    border-radius: 5px; 
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+    z-index: 1; 
+    pointer-events: none;
+}
+
+/* Sello de corazón */
+.sobre-seal {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: #d32f2f;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Parte frontal del sobre */
+.sobre-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #f4e7d3;
+    clip-path: polygon(0 100%, 100% 100%, 50% 0);
+    z-index: 3;
+}
+
+/* La carta oculta */
+.carta-oculta {
+    position: absolute;
+    top: 5px;
+    width: 90%; 
+    left: 5%; 
+    background: #fffdf5;
+    padding: 15px; /* Padding interno normal */
+    box-sizing: border-box;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    border-radius: 5px; 
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+    z-index: 1; 
+    pointer-events: none;
+}
+
+/* ESTADO ABIERTO DE LA CARTA */
+.sobre-container.open .sobre-flap {
+    transform: rotateX(180deg);
+    transition-delay: 0s;
+    z-index: 1;
+}
+
+.sobre-container.open .carta-oculta {
+    transform: translateY(80px); /* Qué tanto sale la carta */
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+/* Texto de la carta */
+.carta-texto {
+    font-family: 'Georgia', serif;
+    color: #333; 
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: left; 
+}
+
+.carta-saludo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: #d32f2f;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.carta-firma {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.4rem;
+    color: #d32f2f;
+    text-align: right;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.click-hint-sobre {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 10px;
+    animation: fadeHint 2s infinite;
+    transition: opacity 0.3s;
+}
+
+.reto { background: #fff3e0; color: #e65100; padding: 8px; border-radius: 8px; font-size: 0.8rem; border: 1px dashed #e65100; }
+
+/* --- CALENDARIO FLIP (ESTILO FOTO) --- */
+.flip-container {
+    perspective: 1000px;
+    margin: 10px auto;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+}
+
+.flipper {
+    transition: 0.8s;
+    transform-style: preserve-3d;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Clase que activamos con JS para voltear */
+.flip-active {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ESTILO DE LA CARA DEL CALENDARIO (AZUL) --- */
+.calendar-face {
+    background-color: #7AB2D6; /* Azulito parecido a la foto */
+    color: white;
+    z-index: 2;
+    transform: rotateY(0deg);
+    border: 4px solid #fff; /* Borde blanco como foto */
+    position: relative;
+    padding-top: 15px;
+}
+
+/* Detalle del clip metálico arriba */
+.clip-metalico {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 5px;
+    border: 2px solid #999;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.cal-header {
+    font-family: 'Great Vibes', cursive, 'Georgia', serif; /* Si tienes fuente cursiva mejor */
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    font-size: 0.7rem;
+    width: 90%;
+    text-align: center;
+}
+
+.cal-grid span {
+    padding: 2px;
+}
+
+/* El día 14 con corazón */
+.heart-date {
+    background-color: #ff4b4b;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(255, 75, 75, 0.5);
+    animation: palpito 1.5s infinite;
+}
+
+@keyframes palpito {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.muted { opacity: 0.3; }
+
+.click-hint {
+    font-size: 0.6rem;
+    margin-top: 8px;
+    opacity: 0.8;
+    animation: fadeHint 2s infinite;
+}
+
+@keyframes fadeHint {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* --- ESTILO DE LA CARA DEL RELOJ (ATRÁS) --- */
+.clock-face {
+    background: white;
+    transform: rotateY(180deg);
+    border: 2px solid #ff4b4b;
+    color: #333;
+    padding: 10px;
+}
+
+/* --- CLASE PARA OCULTAR LA TARJETA SUAVEMENTE --- */
+.card-hidden-opacity {
+    opacity: 0;
+    pointer-events: none; /* Evita que se pueda dar click a los botones invisibles */
+    transform: scale(0.95); /* Un pequeño efecto de encogimiento */
+}
+
+.card-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+#hint-volver {
+    position: fixed;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 1000;
+}
